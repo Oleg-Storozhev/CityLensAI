@@ -1,4 +1,5 @@
 from fastapi.testclient import TestClient
+
 from citylens.api import app
 
 client = TestClient(app)
