@@ -16,7 +16,7 @@ class Settings(BaseSettings):
     # Application
     app_name: str = "CityLens AI"
     app_version: str = "0.1.0"
-    environment: Literal["development", "staging", "production"] = "development"
+    environment: Literal["dev", "test", "prod"] = "dev"
     debug: bool = False
 
     # API
