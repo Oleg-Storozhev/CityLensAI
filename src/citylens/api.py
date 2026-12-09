@@ -1,11 +1,13 @@
 import uvicorn
-
 from fastapi import FastAPI
 
-app = FastAPI()
+app = FastAPI(
+    title="CityLens AI",
+    version="0.1.0")
 
-@app.get("/health")
-async def health():
+
+@app.get("/health", tags=["Health"])
+async def health() -> dict[str, str]:
     return {"message": "Healthy"}
 
 
