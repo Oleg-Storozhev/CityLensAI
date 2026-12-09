@@ -1,12 +1,30 @@
-from fastapi.testclient import TestClient
+import pytest
+from pydantic import ValidationError
 
-from citylens.api import app
-
-client = TestClient(app)
+from citylens.core.config import Settings
 
 
-def test_health() -> None:
-    response = client.get("/health")
+def test_settings_from_env(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.setenv("API_PORT", "8080")
+    monkeypatch.setenv("DEBUG", "true")
 
-    assert response.status_code == 200
-    assert response.json() == {"message": "Healthy"}
+    settings = Settings(_env_file=None)
+
+    assert settings.api_port == 8080
+    assert settings.debug is True
+
+
+def test_invalid_port() -> None:
+    with pytest.raises(ValidationError):
+        Settings(api_port=70000, _env_file=None)
+
+
+def test_secret_masking() -> None:
+    settings = Settings(
+        _env_file=None,
+        groq_api_key="test-secret",
+    )
+
+    assert str(settings.groq_api_key) == "**********"

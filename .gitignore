@@ -1,9 +1,22 @@
-.venv/
-.idea/
+# Environment variables
 .env
+.env.*
+!.env.example
+
+# Python
+.venv/
+venv/
 __pycache__/
 *.pyc
+
+# Development tools
 .pytest_cache/
-.ruff_cache/
 .mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+test-results.xml
+
+# IDE
+.idea/
 .DS_Store

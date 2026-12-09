@@ -1,7 +1,13 @@
 import uvicorn
 from fastapi import FastAPI
 
-app = FastAPI(title="CityLens AI", version="0.1.0")
+from citylens.core.config import get_settings
+
+settings = get_settings()
+
+app = FastAPI(
+    title=settings.app_name, version=settings.app_version, debug=settings.debug
+)
 
 
 @app.get("/health", tags=["Health"])
@@ -10,4 +16,8 @@ async def health() -> dict[str, str]:
 
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=9999)
+    uvicorn.run(
+        app,
+        host=settings.api_host,
+        port=settings.api_port,
+    )
