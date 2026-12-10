@@ -2,6 +2,8 @@ import uvicorn
 from fastapi import FastAPI
 
 from citylens.core.config import get_settings
+from citylens.llm.chat import Chat
+from citylens.schemas.chat import ChatRequest, ChatResponse
 
 settings = get_settings()
 
@@ -13,6 +15,13 @@ app = FastAPI(
 @app.get("/health", tags=["Health"])
 async def health() -> dict[str, str]:
     return {"message": "Healthy"}
+
+
+@app.post("/chat", tags=["Chat"])
+async def chat(request: ChatRequest) -> ChatResponse:
+    response = await Chat.send_message(request.message)
+
+    return ChatResponse(message=response)
 
 
 if __name__ == "__main__":
