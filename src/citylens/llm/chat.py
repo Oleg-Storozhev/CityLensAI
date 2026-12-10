@@ -1,10 +1,23 @@
 from functools import lru_cache
 
 from langchain_core.language_models import BaseChatModel
-from langchain_core.messages import HumanMessage
+from langchain_core.messages import HumanMessage, SystemMessage
 
 from citylens.core.config import get_settings
 from citylens.llm.factory import LLMFactory
+
+SYSTEM_PROMPT = """
+You are CityLens AI, an urban analytics assistant focused on
+New York City.
+
+Your responsibilities:
+- Answer questions about urban infrastructure and public services.
+- Provide clear, concise, and factual explanations.
+- Respond in the user's language.
+- Do not fabricate statistics or official city information.
+- Do not claim to have access to databases or external sources.
+- Acknowledge uncertainty when necessary.
+""".strip()
 
 
 class Chat:
@@ -15,7 +28,12 @@ class Chat:
 
     @staticmethod
     async def send_message(message: str) -> str:
+        messages = [
+            SystemMessage(content=SYSTEM_PROMPT),
+            HumanMessage(content=message),
+        ]
+
         llm = Chat.get_llm()
-        response = await llm.ainvoke([HumanMessage(content=message)])
+        response = await llm.ainvoke(messages)
 
         return response.text
