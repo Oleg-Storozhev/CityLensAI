@@ -1,8 +1,9 @@
+import asyncio
 from unittest.mock import AsyncMock, Mock
 
 import pytest
 from fastapi.testclient import TestClient
-from langchain_core.messages import AIMessage
+from langchain_core.messages import AIMessage, AnyMessage, HumanMessage
 
 from citylens.api import app
 from citylens.llm.chat import Chat
@@ -46,3 +47,19 @@ def test_empty_message() -> None:
     response = client.post("/chat", json={"message": ""})
 
     assert response.status_code == 422
+
+
+def test_generate_response(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    llm = Mock()
+    llm.ainvoke = AsyncMock(return_value=AIMessage(content="Hello!"))
+
+    monkeypatch.setattr(Chat, "get_llm", lambda: llm)
+
+    messages: list[AnyMessage] = [HumanMessage(content="Hi")]
+
+    result = asyncio.run(Chat.generate_response({"messages": messages}))
+
+    assert len(result["messages"]) == 1
+    assert result["messages"][0].content == "Hello!"
