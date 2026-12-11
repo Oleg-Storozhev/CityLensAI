@@ -13,10 +13,10 @@ class LLMFactory:
                 raise ValueError("GROQ_API_KEY is required")
 
             return ChatGroq(
-                model=settings.llm_model,
-                api_key=settings.groq_api_key,
+                model_name=settings.llm_model,
+                groq_api_key=settings.groq_api_key,
                 temperature=settings.llm_temperature,
-                timeout=settings.llm_timeout,
+                request_timeout=settings.llm_timeout,
             )
 
         elif settings.llm_provider == "ollama":

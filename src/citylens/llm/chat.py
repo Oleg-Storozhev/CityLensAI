@@ -1,7 +1,9 @@
 from functools import lru_cache
+from typing import cast
 
 from langchain_core.language_models import BaseChatModel
 from langchain_core.messages import AnyMessage, HumanMessage, SystemMessage
+from langgraph.graph import END, START, StateGraph
 
 from citylens.core.config import get_settings
 from citylens.llm.factory import LLMFactory
@@ -29,19 +31,18 @@ class Chat:
 
     @staticmethod
     async def send_message(message: str) -> str:
-        messages = [
-            SystemMessage(content=SYSTEM_PROMPT),
-            HumanMessage(content=message),
-        ]
+        messages: list[AnyMessage] = [HumanMessage(content=message)]
 
-        llm = Chat.get_llm()
-        response = await llm.ainvoke(messages)
+        state = cast(
+            ChatState,
+            await graph.ainvoke({"messages": messages}),
+        )
 
-        return response.text
+        return state["messages"][-1].text
 
     @staticmethod
     async def generate_response(state: ChatState) -> ChatState:
-        messages = [
+        messages: list[AnyMessage] = [
             SystemMessage(content=SYSTEM_PROMPT),
             *state["messages"],
         ]
@@ -52,3 +53,13 @@ class Chat:
         result: list[AnyMessage] = [response]
 
         return {"messages": result}
+
+
+builder = StateGraph(ChatState)
+
+builder.add_node("general_chat", Chat.generate_response)
+
+builder.add_edge(START, "general_chat")
+builder.add_edge("general_chat", END)
+
+graph = builder.compile()

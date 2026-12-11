@@ -50,10 +50,15 @@ indent-style = "space"
 
 [tool.mypy]
 python_version = "3.12"
+plugins = ["pydantic.mypy"]
 disallow_untyped_defs = true
 check_untyped_defs = true
 warn_return_any = true
 warn_unused_ignores = true
+
+[tool.pydantic-mypy]
+init_typed = true
+init_forbid_extra = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

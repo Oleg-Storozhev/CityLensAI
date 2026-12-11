@@ -1,5 +1,5 @@
 import pytest
-from pydantic import ValidationError
+from pydantic import SecretStr, ValidationError
 
 from citylens.core.config import Settings
 
@@ -24,7 +24,7 @@ def test_invalid_port() -> None:
 def test_secret_masking() -> None:
     settings = Settings(
         _env_file=None,
-        groq_api_key="test-secret",
+        groq_api_key=SecretStr("test-secret"),
     )
 
     assert str(settings.groq_api_key) == "**********"
