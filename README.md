@@ -1,4 +1,4 @@
-# CityLens AI
+# CityLens AI (V0.0.5)
 
 [![CI](https://github.com/Oleg-Storozhev/CityLensAI/actions/workflows/ci.yaml/badge.svg)](https://github.com/Oleg-Storozhev/CityLensAI/actions/workflows/ci.yaml)
 
