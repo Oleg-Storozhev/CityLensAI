@@ -1,5 +1,6 @@
 import uvicorn
 from fastapi import FastAPI
+from fastapi.responses import StreamingResponse
 
 from citylens.core.config import get_settings
 from citylens.llm.chat import Chat
@@ -25,6 +26,17 @@ async def chat(request: ChatRequest) -> ChatResponse:
     )
 
     return ChatResponse(message=response)
+
+
+@app.post("/chat/stream", tags=["Chat"])
+async def chat_stream(request: ChatRequest) -> StreamingResponse:
+    return StreamingResponse(
+        Chat.stream_message(
+            message=request.message,
+            thread_id=request.thread_id,
+        ),
+        media_type="text/plain",
+    )
 
 
 if __name__ == "__main__":
