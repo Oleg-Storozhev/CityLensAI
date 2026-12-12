@@ -2,7 +2,9 @@
 
 [![CI](https://github.com/Oleg-Storozhev/CityLensAI/actions/workflows/ci.yaml/badge.svg)](https://github.com/Oleg-Storozhev/CityLensAI/actions/workflows/ci.yaml)
 
-CityLens AI is an LLM assistant for New York City urban analytics. The current implementation provides a stateful chat API. SQL-based analytics and Retrieval-Augmented Generation (RAG) are planned extensions.
+CityLens AI is an LLM assistant for New York City urban analytics. The current implementation provides a stateful conversational assistant with a FastAPI backend, LangGraph workflow orchestration, LangSmith observability, and a Streamlit chat interface.
+
+SQL-based analytics and Retrieval-Augmented Generation (RAG) are planned extensions.
 
 ## LangGraph Architecture
 
@@ -97,6 +99,46 @@ uv run --env-file .env python -m citylens.api
 
 Open [LangSmith](https://smith.langchain.com/) to inspect traces. Set `LANGSMITH_TRACING=false` to disable tracing. Keep real API keys out of version control. Traces may contain conversation content and prompts; avoid tracing sensitive data without appropriate controls.
 
+## Streamlit Interface
+
+CityLens AI provides a web-based conversational interface built with Streamlit.
+
+### Features
+
+- Interactive chat interface.
+- Conversation history within the current browser session.
+- Independent conversations using unique thread IDs.
+- Ability to start a new conversation.
+- Loading indicator during LLM inference.
+- Backend connection and HTTP error handling.
+
+The frontend communicates with the FastAPI backend through HTTPX and does not directly interact with LangGraph or LLM providers.
+
+### Architecture
+
+```mermaid
+graph TD
+    A[Streamlit UI] -->|HTTP REST API| B[FastAPI]
+    B --> C[Chat Service]
+    C --> D[LangGraph]
+    D <--> E[(InMemorySaver)]
+    D --> F[General Chat Node]
+    F --> G[LLM Provider]
+    D -.-> H[LangSmith]
+```
+
+### Session Management
+
+Streamlit uses `st.session_state` to maintain the current conversation ID and displayed messages. LangGraph independently manages conversation state and model context through checkpointing.
+
+### Current Limitations
+
+- Responses are not streamed.
+- Previous conversations cannot be reopened through the UI.
+- Browser reloads may reset the frontend session.
+- Backend conversation history is stored in memory.
+- User authentication is not implemented.
+
 ## Getting Started
 
 ### Requirements
@@ -165,13 +207,41 @@ GitHub Actions runs automated code quality checks and tests. To enable local Git
 uv run pre-commit install
 ```
 
+### Running the Application
+
+Start the backend and frontend in separate terminals.
+
+**Terminal 1 — FastAPI Backend**
+
+```bash
+uv run --env-file .env python -m citylens.api
+```
+
+**Terminal 2 — Streamlit Frontend**
+
+```bash
+uv run streamlit run frontend/app.py
+```
+
+| Service | URL |
+|---|---|
+| Streamlit UI | http://localhost:8501 |
+| FastAPI | http://localhost:9999 |
+| Swagger UI | http://localhost:9999/docs |
+| LangSmith | https://smith.langchain.com/ |
+
+The backend URL can be configured using the `CITYLENS_API_URL` environment variable.
+
 ## Planned Extensions
 
-- Streamlit chat interface.
+- Streaming responses.
 - Intent classification and conditional routing.
 - Structured output and slot filling.
 - SQL-based analytics using NYC 311 data.
 - Retrieval-Augmented Generation (RAG).
-- Persistent checkpoint storage and context management.
+- Persistent checkpoint storage.
+- Conversation and context management.
 - LangSmith evaluation datasets and regression testing.
-- Application metrics, structured logging, and deployment.
+- Application metrics and structured logging.
+- Docker and deployment.
+- Advanced retrieval and RAG experiments.
