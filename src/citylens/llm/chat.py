@@ -15,15 +15,17 @@ class Chat:
         config: RunnableConfig = {
             "configurable": {
                 "thread_id": thread_id,
-            }
+            },
+            "run_name": "CityLens Chat",
+            "tags": ["chat"],
+            "metadata": {
+                "thread_id": thread_id,
+            },
         }
 
         state = cast(
             ChatState,
-            await graph.ainvoke(
-                {"messages": messages},
-                config=config,
-            ),
+            await graph.ainvoke({"messages": messages}, config=config),
         )
 
         return state["messages"][-1].text
