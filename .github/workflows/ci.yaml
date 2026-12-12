@@ -12,6 +12,9 @@ on:
 permissions:
   contents: read
 
+env:
+  LANGSMITH_TRACING: "false"
+
 jobs:
   quality:
     name: Code Quality and Tests
