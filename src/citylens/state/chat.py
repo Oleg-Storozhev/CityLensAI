@@ -1,8 +1,9 @@
-from typing import Annotated, TypedDict
+from typing import Literal, NotRequired
 
-from langchain_core.messages import AnyMessage
-from langgraph.graph.message import add_messages
+from langgraph.graph import MessagesState
+
+Intent = Literal["general", "sql", "rag"]
 
 
-class ChatState(TypedDict):
-    messages: Annotated[list[AnyMessage], add_messages]
+class ChatState(MessagesState):
+    intent: NotRequired[Intent]
