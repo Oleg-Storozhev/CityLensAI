@@ -1,10 +1,27 @@
 import os
+from collections.abc import Iterator
 from uuid import uuid4
 
 import httpx
 import streamlit as st
 
 API_URL = os.getenv("CITYLENS_API_URL", "http://localhost:9999")
+
+
+def stream_response(message: str, thread_id: str) -> Iterator[str]:
+    with httpx.stream(
+        "POST",
+        f"{API_URL}/chat/stream",
+        json={
+            "message": message,
+            "thread_id": thread_id,
+        },
+        timeout=120.0,
+    ) as response:
+        response.raise_for_status()
+
+        yield from response.iter_text()
+
 
 st.set_page_config(
     page_title="CityLens AI",
@@ -41,25 +58,17 @@ if prompt := st.chat_input("Ask me about New York City..."):
         st.markdown(prompt)
 
     with st.chat_message("assistant"):
-        with st.spinner("Thinking..."):
-            try:
-                response = httpx.post(
-                    f"{API_URL}/chat",
-                    json={
-                        "message": prompt,
-                        "thread_id": st.session_state.thread_id,
-                    },
-                    timeout=120.0,
+        try:
+            answer = st.write_stream(
+                stream_response(
+                    message=prompt,
+                    thread_id=st.session_state.thread_id,
                 )
+            )
 
-                response.raise_for_status()
-                answer = response.json()["message"]
-
-            except httpx.HTTPError:
-                st.error("Failed to receive a response from the backend.")
-                st.stop()
-
-        st.markdown(answer)
+        except httpx.HTTPError:
+            st.error("Failed to receive a response from the backend.")
+            st.stop()
 
     st.session_state.messages.append({"role": "user", "content": prompt})
 
