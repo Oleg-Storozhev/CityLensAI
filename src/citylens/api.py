@@ -19,7 +19,10 @@ async def health() -> dict[str, str]:
 
 @app.post("/chat", tags=["Chat"])
 async def chat(request: ChatRequest) -> ChatResponse:
-    response = await Chat.send_message(request.message)
+    response = await Chat.send_message(
+        message=request.message,
+        thread_id=request.thread_id,
+    )
 
     return ChatResponse(message=response)
 

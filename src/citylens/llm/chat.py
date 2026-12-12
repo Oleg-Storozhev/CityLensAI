@@ -1,6 +1,7 @@
 from typing import cast
 
 from langchain_core.messages import AnyMessage, HumanMessage
+from langchain_core.runnables import RunnableConfig
 
 from citylens.graph.graph import graph
 from citylens.state.chat import ChatState
@@ -8,12 +9,21 @@ from citylens.state.chat import ChatState
 
 class Chat:
     @staticmethod
-    async def send_message(message: str) -> str:
+    async def send_message(message: str, thread_id: str) -> str:
         messages: list[AnyMessage] = [HumanMessage(content=message)]
+
+        config: RunnableConfig = {
+            "configurable": {
+                "thread_id": thread_id,
+            }
+        }
 
         state = cast(
             ChatState,
-            await graph.ainvoke({"messages": messages}),
+            await graph.ainvoke(
+                {"messages": messages},
+                config=config,
+            ),
         )
 
         return state["messages"][-1].text

@@ -1,3 +1,4 @@
+from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.graph import END, START, StateGraph
 
 from citylens.graph.nodes.general_chat import GeneralChat
@@ -10,4 +11,6 @@ builder.add_node("general_chat", GeneralChat.generate_response)
 builder.add_edge(START, "general_chat")
 builder.add_edge("general_chat", END)
 
-graph = builder.compile()
+checkpointer = InMemorySaver()
+
+graph = builder.compile(checkpointer=checkpointer)
