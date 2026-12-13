@@ -3,6 +3,7 @@ from typing import cast
 
 from langchain_core.messages import AIMessage, AnyMessage, HumanMessage
 from langchain_core.runnables import RunnableConfig
+from langgraph.types import Command
 
 from citylens.graph.graph import graph
 from citylens.state.chat import ChatState
@@ -23,48 +24,72 @@ class Chat:
         }
 
     @staticmethod
-    async def send_message(message: str, thread_id: str) -> str:
+    async def get_input(
+        message: str,
+        config: RunnableConfig,
+    ) -> ChatState | Command:
+        snapshot = await graph.aget_state(config)
+
+        if snapshot.interrupts:
+            return Command(resume=message)
+
         messages: list[AnyMessage] = [HumanMessage(content=message)]
 
-        state = cast(
-            ChatState,
-            await graph.ainvoke(
-                {"messages": messages},
-                config=Chat.get_config(thread_id),
-            ),
-        )
+        return {"messages": messages}
+
+    @staticmethod
+    async def get_response(config: RunnableConfig) -> str:
+        snapshot = await graph.aget_state(config)
+
+        if snapshot.interrupts:
+            return str(snapshot.interrupts[0].value)
+
+        state = cast(ChatState, snapshot.values)
 
         return state["messages"][-1].text
+
+    @staticmethod
+    async def send_message(
+        message: str,
+        thread_id: str,
+    ) -> str:
+        config = Chat.get_config(thread_id)
+
+        graph_input = await Chat.get_input(message, config)
+
+        await graph.ainvoke(graph_input, config=config)
+
+        return await Chat.get_response(config)
 
     @staticmethod
     async def stream_message(
         message: str,
         thread_id: str,
     ) -> AsyncIterator[str]:
-        messages: list[AnyMessage] = [HumanMessage(content=message)]
+        config = Chat.get_config(thread_id)
+
+        graph_input = await Chat.get_input(message, config)
 
         emitted = False
-        final_state: ChatState | None = None
 
         async for part in graph.astream(
-            {"messages": messages},
-            config=Chat.get_config(thread_id),
-            stream_mode=["messages", "values"],
+            graph_input,
+            config=config,
+            stream_mode="messages",
             version="v2",
         ):
-            if part["type"] == "messages":
-                chunk, metadata = part["data"]
+            if part["type"] != "messages":
+                continue
 
-                if (
-                    metadata.get("langgraph_node") == "general_chat"
-                    and isinstance(chunk, AIMessage)
-                    and chunk.text
-                ):
-                    emitted = True
-                    yield chunk.text
+            chunk, metadata = part["data"]
 
-            elif part["type"] == "values":
-                final_state = cast(ChatState, part["data"])
+            if (
+                metadata.get("langgraph_node") in ("general_chat", "sql_answer")
+                and isinstance(chunk, AIMessage)
+                and chunk.text
+            ):
+                emitted = True
+                yield chunk.text
 
-        if not emitted and final_state is not None:
-            yield final_state["messages"][-1].text
+        if not emitted:
+            yield await Chat.get_response(config)

@@ -1,5 +1,5 @@
 from datetime import date
-from typing import Literal
+from typing import Literal, TypedDict
 
 from pydantic import BaseModel
 
@@ -24,3 +24,8 @@ class SQLParameters(BaseModel):
     start_date: date | None = None
     end_date: date | None = None
     limit: int | None = None
+
+
+class SQLRow(TypedDict):
+    group_name: str | None
+    value: int | float | None

@@ -11,9 +11,13 @@ builder = StateGraph(ChatState)
 
 builder.add_node("intent_classifier", IntentClassifier.classify)
 builder.add_node("general_chat", GeneralChat.generate_response)
+
 builder.add_node("sql_extract", SQLWorkflow.extract)
 builder.add_node("sql_validate", SQLWorkflow.validate)
-builder.add_node("sql_respond", SQLWorkflow.respond)
+builder.add_node("sql_ask", SQLWorkflow.ask)
+builder.add_node("sql_execute", SQLWorkflow.execute)
+builder.add_node("sql_answer", SQLWorkflow.generate_answer)
+
 builder.add_node("rag", PendingWorkflow.respond)
 
 builder.add_edge(START, "intent_classifier")
@@ -29,10 +33,21 @@ builder.add_conditional_edges(
 )
 
 builder.add_edge("sql_extract", "sql_validate")
-builder.add_edge("sql_validate", "sql_respond")
+
+builder.add_conditional_edges(
+    "sql_validate",
+    SQLWorkflow.route,
+    {
+        "sql_ask": "sql_ask",
+        "sql_execute": "sql_execute",
+    },
+)
+
+builder.add_edge("sql_ask", "sql_extract")
+builder.add_edge("sql_execute", "sql_answer")
+builder.add_edge("sql_answer", END)
 
 builder.add_edge("general_chat", END)
-builder.add_edge("sql_respond", END)
 builder.add_edge("rag", END)
 
 checkpointer = InMemorySaver()
