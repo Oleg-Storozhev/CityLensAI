@@ -10,17 +10,10 @@ class Embeddings:
     @staticmethod
     @lru_cache(maxsize=1)
     def get_model() -> SentenceTransformer:
-        return SentenceTransformer(
-            get_settings().embedding_model,
-            device="cpu",
-        )
+        return SentenceTransformer(get_settings().embedding_model, device="cpu")
 
     @staticmethod
-    def encode(
-        texts: list[str],
-        *,
-        is_query: bool = False,
-    ) -> list[list[float]]:
+    def encode(texts: list[str], *, is_query: bool = False) -> list[list[float]]:
         prefix = "query: " if is_query else "passage: "
 
         model = Embeddings.get_model()
