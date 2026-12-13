@@ -64,3 +64,37 @@ jobs:
             test-results.xml
           if-no-files-found: ignore
           retention-days: 14
+
+  publish:
+    needs: ci
+
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      packages: write
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Login to GHCR
+        env:
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo "$GHCR_TOKEN" | docker login ghcr.io \
+            -u "${{ github.actor }}" \
+            --password-stdin
+
+      - name: Build and publish
+        run: |
+          IMAGE="ghcr.io/${GITHUB_REPOSITORY,,}"
+
+          docker build \
+            -t "$IMAGE:latest" \
+            -t "$IMAGE:$GITHUB_SHA" .
+
+          docker push "$IMAGE:latest"
+          docker push "$IMAGE:$GITHUB_SHA"

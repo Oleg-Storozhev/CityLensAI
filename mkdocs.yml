@@ -1,0 +1,21 @@
+site_name: CityLensAI
+site_description: AI-powered NYC urban analytics assistant
+repo_url: https://github.com/Oleg-Storozhev/CityLensAI
+
+theme:
+  name: mkdocs
+
+nav:
+  - Home: index.md
+  - Architecture: architecture.md
+  - Installation: installation.md
+  - API Reference: api.md
+  - RAG Pipeline: rag.md
+  - Evaluation: evaluation.md
+  - Deployment: deployment.md
+
+markdown_extensions:
+  - tables
+  - fenced_code
+  - toc:
+      permalink: true
