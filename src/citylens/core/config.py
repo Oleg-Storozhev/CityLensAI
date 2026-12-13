@@ -68,6 +68,9 @@ class Settings(BaseSettings):
         le=32768,
     )
 
+    # Security
+    api_key: SecretStr | None = None
+
 
 @lru_cache(maxsize=1)
 def get_settings() -> Settings:
