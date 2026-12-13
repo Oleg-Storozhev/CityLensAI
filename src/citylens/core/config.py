@@ -40,6 +40,14 @@ class Settings(BaseSettings):
     postgres_user: str = "citylens"
     postgres_password: SecretStr | None = None
 
+    # RAG
+    qdrant_url: str = "http://localhost:6333"
+    qdrant_collection: str = "nyc311_documents"
+
+    embedding_model: str = "intfloat/multilingual-e5-small"
+
+    rag_top_k: int = Field(default=5, ge=1, le=20)
+
 
 @lru_cache(maxsize=1)
 def get_settings() -> Settings:

@@ -15,25 +15,26 @@ Available intents:
 - general: greetings, casual conversation, general knowledge.
 - sql: statistics, counts, rankings, comparisons, and analysis
   of NYC 311 service requests.
-- rag: questions about public services, official procedures,
-  regulations, and documentation.
+- rag: questions about NYC public services, regulations,
+  reporting procedures, and official documentation.
+- sql_rag: requests requiring both statistical analysis
+  and information from official documents.
 
 Rules:
 - Questions about the most common complaints require SQL.
-- If a request requires both statistics and official procedures,
-  classify it as sql until combined routing is available.
-- If the user answers an SQL clarification question,
-  classify it as sql.
+- Questions about reporting complaints require RAG.
+- Requests combining statistics and reporting procedures
+  require sql_rag.
+- Consider the conversation history for follow-up questions.
 - Return only the structured JSON result.
-- Do not include explanations or additional text.
+- Do not include explanations.
 
 Examples:
 - "Hello!" -> {"intent": "general"}
 - "How many complaints?" -> {"intent": "sql"}
-- "What are the most common complaints?" -> {"intent": "sql"}
 - "How can I report noise?" -> {"intent": "rag"}
 - "What are the most common complaints in Brooklyn
-  and how can I report them?" -> {"intent": "sql"}
+  and how can I report them?" -> {"intent": "sql_rag"}
 """.strip()
 
 
@@ -46,36 +47,20 @@ class IntentClassifier:
     @staticmethod
     @lru_cache(maxsize=1)
     def get_llm() -> BaseChatModel:
-        return LLMFactory.create(
-            get_settings(),
-            disable_streaming=True,
-        )
+        return LLMFactory.create(get_settings(), disable_streaming=True)
 
     @staticmethod
     async def classify(state: ChatState) -> dict[str, Intent]:
-        messages: list[AnyMessage] = [
-            SystemMessage(content=SYSTEM_PROMPT),
-            *state["messages"],
-        ]
+        messages: list[AnyMessage] = [SystemMessage(content=SYSTEM_PROMPT), *state["messages"]]
 
         llm = IntentClassifier.get_llm()
 
         if get_settings().llm_provider == "groq":
-            classifier = llm.with_structured_output(
-                IntentResult,
-                method="json_schema",
-                strict=True,
-            )
+            classifier = llm.with_structured_output(IntentResult, method="json_schema", strict=True)
         else:
-            classifier = llm.with_structured_output(
-                IntentResult,
-                method="json_schema",
-            )
+            classifier = llm.with_structured_output(IntentResult, method="json_schema")
 
-        result = await classifier.ainvoke(
-            messages,
-            config={"tags": ["nostream"]},
-        )
+        result = await classifier.ainvoke(messages, config={"tags": ["nostream"]})
 
         if not isinstance(result, IntentResult):
             raise ValueError("Invalid intent classification result")

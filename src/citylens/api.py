@@ -8,9 +8,7 @@ from citylens.schemas.chat import ChatRequest, ChatResponse
 
 settings = get_settings()
 
-app = FastAPI(
-    title=settings.app_name, version=settings.app_version, debug=settings.debug
-)
+app = FastAPI(title=settings.app_name, version=settings.app_version, debug=settings.debug)
 
 
 @app.get("/health", tags=["Health"])
