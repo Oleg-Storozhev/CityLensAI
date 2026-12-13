@@ -1,9 +1,10 @@
 from functools import lru_cache
 
 from langchain_core.language_models import BaseChatModel
-from langchain_core.messages import AnyMessage, SystemMessage
+from langchain_core.messages import AnyMessage, BaseMessage, SystemMessage
 
 from citylens.core.config import get_settings
+from citylens.llm.context import ContextManager
 from citylens.llm.factory import LLMFactory
 from citylens.state.chat import ChatState
 
@@ -29,7 +30,7 @@ class GeneralChat:
 
     @staticmethod
     async def generate_response(state: ChatState) -> ChatState:
-        messages: list[AnyMessage] = [SystemMessage(content=SYSTEM_PROMPT), *state["messages"]]
+        messages: list[BaseMessage] = [SystemMessage(content=SYSTEM_PROMPT), *ContextManager.trim(state["messages"])]
 
         llm = GeneralChat.get_llm()
         response = await llm.ainvoke(messages)

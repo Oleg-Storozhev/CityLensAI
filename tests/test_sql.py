@@ -19,9 +19,7 @@ def sql_mocks(
 ) -> tuple[Mock, Mock, AsyncMock]:
     intent_llm = Mock()
 
-    intent_llm.with_structured_output.return_value.ainvoke = AsyncMock(
-        return_value=IntentResult(intent="sql")
-    )
+    intent_llm.with_structured_output.return_value.ainvoke = AsyncMock(return_value=IntentResult(intent="sql"))
 
     monkeypatch.setattr(
         IntentClassifier,
@@ -31,9 +29,7 @@ def sql_mocks(
 
     sql_llm = Mock()
 
-    sql_llm.with_structured_output.return_value.ainvoke = AsyncMock(
-        return_value=SQLParameters(aggregation="count")
-    )
+    sql_llm.with_structured_output.return_value.ainvoke = AsyncMock(return_value=SQLParameters(aggregation="count"))
 
     monkeypatch.setattr(
         SQLWorkflow,

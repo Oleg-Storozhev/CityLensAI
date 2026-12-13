@@ -48,6 +48,26 @@ class Settings(BaseSettings):
 
     rag_top_k: int = Field(default=5, ge=1, le=20)
 
+    # Memory
+    checkpoint_backend: Literal["memory", "redis"] = "memory"
+
+    # Redis
+    redis_url: str = "redis://localhost:6379/0"
+
+    redis_ttl_minutes: int = Field(
+        default=10080,
+        ge=1,
+    )
+
+    redis_refresh_on_read: bool = True
+
+    # Context Management
+    history_token_budget: int = Field(
+        default=4096,
+        ge=256,
+        le=32768,
+    )
+
 
 @lru_cache(maxsize=1)
 def get_settings() -> Settings:

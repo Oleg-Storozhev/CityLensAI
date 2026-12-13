@@ -5,11 +5,12 @@ from typing import Literal
 
 import psycopg
 from langchain_core.language_models import BaseChatModel
-from langchain_core.messages import AIMessage, AnyMessage, HumanMessage, SystemMessage
+from langchain_core.messages import AIMessage, AnyMessage, BaseMessage, HumanMessage, SystemMessage
 from langgraph.types import interrupt
 from psycopg import sql
 
 from citylens.core.config import get_settings
+from citylens.llm.context import ContextManager
 from citylens.llm.factory import LLMFactory
 from citylens.state.chat import ChatState
 from citylens.state.sql import SQLParameters, SQLRow
@@ -93,11 +94,7 @@ class SQLWorkflow:
 
         previous_question = state.get("sql_question")
 
-        if (
-            previous_question
-            and len(state["messages"]) >= 2
-            and state["messages"][-2].text == previous_question
-        ):
+        if previous_question and len(state["messages"]) >= 2 and state["messages"][-2].text == previous_question:
             previous_parameters = json.dumps(
                 state.get("sql_parameters", {}),
                 ensure_ascii=False,
@@ -154,8 +151,7 @@ class SQLWorkflow:
 
         if "aggregation" in missing_fields:
             question = (
-                "Would you like to count requests, calculate average "
-                "resolution time, or rank groups of requests?"
+                "Would you like to count requests, calculate average resolution time, or rank groups of requests?"
             )
 
         elif "group_by" in missing_fields:
@@ -167,20 +163,13 @@ class SQLWorkflow:
         elif "end_date" in missing_fields:
             question = "What is the end date?"
 
-        elif (
-            parameters.start_date
-            and parameters.end_date
-            and parameters.start_date > parameters.end_date
-        ):
+        elif parameters.start_date and parameters.end_date and parameters.start_date > parameters.end_date:
             question = "The start date must not be after the end date."
 
         elif (parameters.start_date and parameters.start_date < DATASET_START) or (
             parameters.end_date and parameters.end_date > DATASET_END
         ):
-            question = (
-                "The available dataset covers January 2025 only. "
-                "Please specify a date range within this month."
-            )
+            question = "The available dataset covers January 2025 only. Please specify a date range within this month."
 
         elif parameters.limit is not None and not 1 <= parameters.limit <= 100:
             question = "Please specify a limit between 1 and 100."
@@ -242,9 +231,7 @@ class SQLWorkflow:
             raise ValueError("Invalid limit")
 
         if parameters.aggregation == "avg_resolution_hours":
-            metric = sql.SQL(
-                "AVG(EXTRACT(EPOCH FROM (closed_date - created_date)) / 3600)::double precision"
-            )
+            metric = sql.SQL("AVG(EXTRACT(EPOCH FROM (closed_date - created_date)) / 3600)::double precision")
         else:
             metric = sql.SQL("COUNT(*)")
 
@@ -371,12 +358,11 @@ class SQLWorkflow:
             ensure_ascii=False,
         )
 
-        messages: list[AnyMessage] = [
+        messages: list[BaseMessage] = [
             SystemMessage(content=ANSWER_PROMPT),
-            *state["messages"],
+            *ContextManager.trim(state["messages"]),
             HumanMessage(content=f"SQL results:\n{context}"),
         ]
-
         llm = SQLWorkflow.get_answer_llm()
 
         response = await llm.ainvoke(messages)
