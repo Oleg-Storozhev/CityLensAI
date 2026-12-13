@@ -47,15 +47,9 @@ class RAGWorkflow:
     def search(query: str) -> list[RAGChunk]:
         settings = get_settings()
 
-        vector = Embeddings.encode(
-            [query],
-            is_query=True,
-        )[0]
+        vector = Embeddings.encode([query], is_query=True)[0]
 
-        client = QdrantClient(
-            url=settings.qdrant_url,
-            timeout=10,
-        )
+        client = QdrantClient(url=settings.qdrant_url, timeout=10)
 
         try:
             response = client.query_points(
@@ -92,9 +86,7 @@ class RAGWorkflow:
 
     @staticmethod
     def prepare_combined(state: ChatState) -> dict[str, str]:
-        return {
-            "rag_query": str(state["messages"][-1].text),
-        }
+        return {"rag_query": str(state["messages"][-1].text)}
 
     @staticmethod
     def route_after_sql(state: ChatState) -> Literal["rag_retrieve", "sql_answer"]:
@@ -140,9 +132,7 @@ class RAGWorkflow:
         return {"rag_documents": documents}
 
     @staticmethod
-    def source_ids(
-        documents: list[RAGChunk],
-    ) -> dict[str, int]:
+    def source_ids(documents: list[RAGChunk]) -> dict[str, int]:
         sources: dict[str, int] = {}
 
         for document in documents:
@@ -154,9 +144,7 @@ class RAGWorkflow:
         return sources
 
     @staticmethod
-    def format_context(
-        documents: list[RAGChunk],
-    ) -> str:
+    def format_context(documents: list[RAGChunk]) -> str:
         sources = RAGWorkflow.source_ids(documents)
 
         return json.dumps(
@@ -172,9 +160,7 @@ class RAGWorkflow:
         )
 
     @staticmethod
-    def format_sources(
-        documents: list[RAGChunk],
-    ) -> str:
+    def format_sources(documents: list[RAGChunk]) -> str:
         if not documents:
             return ""
 
