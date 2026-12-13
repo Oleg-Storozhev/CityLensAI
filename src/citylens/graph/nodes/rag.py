@@ -104,11 +104,7 @@ class RAGWorkflow:
             queries = [state["rag_query"]]
 
             if state["sql_parameters"].get("group_by") == "complaint_type":
-                categories = [
-                    row["group_name"]
-                    for row in state["sql_result"][:5]
-                    if row["group_name"] is not None
-                ]
+                categories = [row["group_name"] for row in state["sql_result"][:5] if row["group_name"] is not None]
 
                 if categories:
                     queries = [f"How can I report {category} to NYC311?" for category in categories]
@@ -205,9 +201,7 @@ class RAGWorkflow:
 
         response = await llm.ainvoke(messages)
 
-        answer = response.model_copy(
-            update={"content": (str(response.text) + RAGWorkflow.format_sources(documents))}
-        )
+        answer = response.model_copy(update={"content": (str(response.text) + RAGWorkflow.format_sources(documents))})
 
         result: list[AnyMessage] = [answer]
 

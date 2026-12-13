@@ -27,9 +27,7 @@ def rag_mocks(
 ) -> tuple[Mock, Mock]:
     intent_llm = Mock()
 
-    intent_llm.with_structured_output.return_value.ainvoke = AsyncMock(
-        return_value=IntentResult(intent="rag")
-    )
+    intent_llm.with_structured_output.return_value.ainvoke = AsyncMock(return_value=IntentResult(intent="rag"))
 
     monkeypatch.setattr(
         IntentClassifier,
@@ -128,9 +126,7 @@ def test_combined_workflow(
 ) -> None:
     intent_llm, search = rag_mocks
 
-    intent_llm.with_structured_output.return_value.ainvoke = AsyncMock(
-        return_value=IntentResult(intent="sql_rag")
-    )
+    intent_llm.with_structured_output.return_value.ainvoke = AsyncMock(return_value=IntentResult(intent="sql_rag"))
 
     sql_llm = Mock()
 

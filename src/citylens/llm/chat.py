@@ -5,11 +5,13 @@ from langchain_core.messages import AIMessage, AnyMessage, HumanMessage
 from langchain_core.runnables import RunnableConfig
 from langgraph.types import Command
 
-from citylens.graph.graph import graph
+from citylens.graph.graph import graph as default_graph
 from citylens.state.chat import ChatState
 
 
 class Chat:
+    graph = default_graph
+
     @staticmethod
     def get_config(thread_id: str) -> RunnableConfig:
         return {
@@ -25,7 +27,7 @@ class Chat:
 
     @staticmethod
     async def get_input(message: str, config: RunnableConfig) -> ChatState | Command:
-        snapshot = await graph.aget_state(config)
+        snapshot = await Chat.graph.aget_state(config)
 
         if snapshot.interrupts:
             return Command(resume=message)
@@ -36,7 +38,7 @@ class Chat:
 
     @staticmethod
     async def get_response(config: RunnableConfig) -> str:
-        snapshot = await graph.aget_state(config)
+        snapshot = await Chat.graph.aget_state(config)
 
         if snapshot.interrupts:
             return str(snapshot.interrupts[0].value)
@@ -51,7 +53,7 @@ class Chat:
 
         graph_input = await Chat.get_input(message, config)
 
-        await graph.ainvoke(graph_input, config=config)
+        await Chat.graph.ainvoke(graph_input, config=config)
 
         return await Chat.get_response(config)
 
@@ -63,9 +65,7 @@ class Chat:
 
         chunks: list[str] = []
 
-        async for part in graph.astream(
-            graph_input, config=config, stream_mode="messages", version="v2"
-        ):
+        async for part in Chat.graph.astream(graph_input, config=config, stream_mode="messages", version="v2"):
             if part["type"] != "messages":
                 continue
 
