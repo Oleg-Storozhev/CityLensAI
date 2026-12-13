@@ -5,11 +5,12 @@ from typing import Literal
 
 import psycopg
 from langchain_core.language_models import BaseChatModel
-from langchain_core.messages import AIMessage, AnyMessage, HumanMessage, SystemMessage
+from langchain_core.messages import AIMessage, AnyMessage, BaseMessage, HumanMessage, SystemMessage
 from langgraph.types import interrupt
 from psycopg import sql
 
 from citylens.core.config import get_settings
+from citylens.llm.context import ContextManager
 from citylens.llm.factory import LLMFactory
 from citylens.state.chat import ChatState
 from citylens.state.sql import SQLParameters, SQLRow
@@ -357,12 +358,11 @@ class SQLWorkflow:
             ensure_ascii=False,
         )
 
-        messages: list[AnyMessage] = [
+        messages: list[BaseMessage] = [
             SystemMessage(content=ANSWER_PROMPT),
-            *state["messages"],
+            *ContextManager.trim(state["messages"]),
             HumanMessage(content=f"SQL results:\n{context}"),
         ]
-
         llm = SQLWorkflow.get_answer_llm()
 
         response = await llm.ainvoke(messages)

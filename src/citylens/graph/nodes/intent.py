@@ -1,10 +1,11 @@
 from functools import lru_cache
 
 from langchain_core.language_models import BaseChatModel
-from langchain_core.messages import AnyMessage, SystemMessage
+from langchain_core.messages import BaseMessage, SystemMessage
 from pydantic import BaseModel, ConfigDict
 
 from citylens.core.config import get_settings
+from citylens.llm.context import ContextManager
 from citylens.llm.factory import LLMFactory
 from citylens.state.chat import ChatState, Intent
 
@@ -51,7 +52,7 @@ class IntentClassifier:
 
     @staticmethod
     async def classify(state: ChatState) -> dict[str, Intent]:
-        messages: list[AnyMessage] = [SystemMessage(content=SYSTEM_PROMPT), *state["messages"]]
+        messages: list[BaseMessage] = [SystemMessage(content=SYSTEM_PROMPT), *ContextManager.trim(state["messages"])]
 
         llm = IntentClassifier.get_llm()
 

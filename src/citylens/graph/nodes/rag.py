@@ -4,11 +4,12 @@ from functools import lru_cache
 from typing import Literal
 
 from langchain_core.language_models import BaseChatModel
-from langchain_core.messages import AnyMessage, HumanMessage, SystemMessage
+from langchain_core.messages import AnyMessage, BaseMessage, HumanMessage, SystemMessage
 from qdrant_client import QdrantClient
 
 from citylens.core.config import get_settings
 from citylens.embeddings import Embeddings
+from citylens.llm.context import ContextManager
 from citylens.llm.factory import LLMFactory
 from citylens.state.chat import ChatState
 from citylens.state.rag import RAGChunk
@@ -191,9 +192,9 @@ class RAGWorkflow:
 
             data += f"\n\nSQL results:\n{sql_context}"
 
-        messages: list[AnyMessage] = [
+        messages: list[BaseMessage] = [
             SystemMessage(content=SYSTEM_PROMPT),
-            *state["messages"],
+            *ContextManager.trim(state["messages"]),
             HumanMessage(content=f"Current request: {query}\n\n{data}"),
         ]
 
