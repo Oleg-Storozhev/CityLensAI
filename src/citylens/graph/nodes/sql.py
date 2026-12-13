@@ -228,9 +228,7 @@ class SQLWorkflow:
         return {"messages": messages}
 
     @staticmethod
-    def build_query(
-        parameters: SQLParameters,
-    ) -> tuple[sql.Composed, list[str | int | date]]:
+    def build_query(parameters: SQLParameters) -> tuple[sql.Composed, list[str | int | date]]:
         if parameters.aggregation is None:
             raise ValueError("Aggregation is required")
 
@@ -245,8 +243,7 @@ class SQLWorkflow:
 
         if parameters.aggregation == "avg_resolution_hours":
             metric = sql.SQL(
-                "AVG(EXTRACT(EPOCH FROM "
-                "(closed_date - created_date)) / 3600)::double precision"
+                "AVG(EXTRACT(EPOCH FROM (closed_date - created_date)) / 3600)::double precision"
             )
         else:
             metric = sql.SQL("COUNT(*)")
@@ -292,9 +289,7 @@ class SQLWorkflow:
                 where_clause=where_clause,
             )
 
-            values.append(
-                parameters.limit or (5 if parameters.aggregation == "top" else 100)
-            )
+            values.append(parameters.limit or (5 if parameters.aggregation == "top" else 100))
 
         else:
             query = sql.SQL("""
@@ -310,9 +305,7 @@ class SQLWorkflow:
         return query, values
 
     @staticmethod
-    async def fetch_rows(
-        parameters: SQLParameters,
-    ) -> list[SQLRow]:
+    async def fetch_rows(parameters: SQLParameters) -> list[SQLRow]:
         settings = get_settings()
 
         if settings.postgres_password is None:
@@ -372,11 +365,7 @@ class SQLWorkflow:
                 "results": state["sql_result"],
                 "grouped_result_limit": (
                     state["sql_parameters"].get("limit")
-                    or (
-                        5
-                        if state["sql_parameters"].get("aggregation") == "top"
-                        else 100
-                    )
+                    or (5 if state["sql_parameters"].get("aggregation") == "top" else 100)
                 ),
             },
             ensure_ascii=False,

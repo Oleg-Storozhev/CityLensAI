@@ -3,17 +3,21 @@ name = "citylensai"
 version = "0.1.0"
 requires-python = ">=3.12"
 dependencies = [
+    "beautifulsoup4>=4.15.0",
     "fastapi>=0.166.0",
     "httpx>=0.29.0",
     "langchain>=1.5.3",
     "langchain-core>=1.9.2",
     "langchain-groq>=1.2.1",
     "langchain-ollama>=1.2.0",
+    "langchain-text-splitters>=1.2.0",
     "langgraph>=1.3.0",
     "langsmith>=0.16.10",
     "psycopg[binary]>=3.3.10",
     "pydantic>=2.14.4",
     "pydantic-settings>=2.16.4",
+    "qdrant-client>=1.20.1",
+    "sentence-transformers>=6.3.0",
     "streamlit>=1.68.0",
     "structlog>=26.1.0",
     "uvicorn[standard]>=0.56.0",
@@ -38,7 +42,7 @@ packages = ["src/citylens"]
 
 [tool.ruff]
 target-version = "py312"
-line-length = 88
+line-length = 100
 src = ["src", "tests"]
 
 [tool.ruff.lint]

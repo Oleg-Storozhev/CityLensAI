@@ -24,10 +24,7 @@ class Chat:
         }
 
     @staticmethod
-    async def get_input(
-        message: str,
-        config: RunnableConfig,
-    ) -> ChatState | Command:
+    async def get_input(message: str, config: RunnableConfig) -> ChatState | Command:
         snapshot = await graph.aget_state(config)
 
         if snapshot.interrupts:
@@ -49,10 +46,7 @@ class Chat:
         return state["messages"][-1].text
 
     @staticmethod
-    async def send_message(
-        message: str,
-        thread_id: str,
-    ) -> str:
+    async def send_message(message: str, thread_id: str) -> str:
         config = Chat.get_config(thread_id)
 
         graph_input = await Chat.get_input(message, config)
@@ -62,21 +56,15 @@ class Chat:
         return await Chat.get_response(config)
 
     @staticmethod
-    async def stream_message(
-        message: str,
-        thread_id: str,
-    ) -> AsyncIterator[str]:
+    async def stream_message(message: str, thread_id: str) -> AsyncIterator[str]:
         config = Chat.get_config(thread_id)
 
         graph_input = await Chat.get_input(message, config)
 
-        emitted = False
+        chunks: list[str] = []
 
         async for part in graph.astream(
-            graph_input,
-            config=config,
-            stream_mode="messages",
-            version="v2",
+            graph_input, config=config, stream_mode="messages", version="v2"
         ):
             if part["type"] != "messages":
                 continue
@@ -84,12 +72,26 @@ class Chat:
             chunk, metadata = part["data"]
 
             if (
-                metadata.get("langgraph_node") in ("general_chat", "sql_answer")
+                metadata.get("langgraph_node") in ("general_chat", "sql_answer", "rag_answer")
                 and isinstance(chunk, AIMessage)
                 and chunk.text
             ):
-                emitted = True
-                yield chunk.text
+                text = str(chunk.text)
 
-        if not emitted:
-            yield await Chat.get_response(config)
+                chunks.append(text)
+
+                yield text
+
+        final_response = await Chat.get_response(config)
+
+        if not chunks:
+            yield final_response
+
+        else:
+            streamed_response = "".join(chunks)
+
+            if final_response.startswith(streamed_response):
+                remaining = final_response[len(streamed_response) :]
+
+                if remaining:
+                    yield remaining

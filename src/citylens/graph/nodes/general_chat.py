@@ -29,10 +29,7 @@ class GeneralChat:
 
     @staticmethod
     async def generate_response(state: ChatState) -> ChatState:
-        messages: list[AnyMessage] = [
-            SystemMessage(content=SYSTEM_PROMPT),
-            *state["messages"],
-        ]
+        messages: list[AnyMessage] = [SystemMessage(content=SYSTEM_PROMPT), *state["messages"]]
 
         llm = GeneralChat.get_llm()
         response = await llm.ainvoke(messages)
