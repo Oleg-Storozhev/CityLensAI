@@ -1,0 +1,23 @@
+[
+    {
+        "id": "rag-001",
+        "question": "Can I report loud music from my neighbor?",
+        "expected_intent": "rag",
+        "relevant_documents": ["Noise from Neighbor"],
+        "reference_answer": "Yes. NYC311 accepts complaints about loud music coming from neighbors."
+    },
+    {
+        "id": "rag-002",
+        "question": "What information should I provide when reporting a car blocking my driveway?",
+        "expected_intent": "rag",
+        "relevant_documents": ["Blocked Driveway"],
+        "reference_answer": "Provide the vehicle color, make, model, and license plate number."
+    },
+    {
+        "id": "rag-003",
+        "question": "Чи можна повідомити про автомобіль, припаркований біля пожежного гідранта?",
+        "expected_intent": "rag",
+        "relevant_documents": ["Illegal Parking"],
+        "reference_answer": "Так. NYC311 приймає скарги щодо автомобілів, які блокують пожежні гідранти."
+    }
+]

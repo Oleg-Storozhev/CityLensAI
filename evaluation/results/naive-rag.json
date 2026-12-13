@@ -1,0 +1,167 @@
+{
+  "app_version": "0.1.0",
+  "embedding_model": "intfloat/multilingual-e5-small",
+  "top_k": 5,
+  "judge_model": "openai/gpt-oss-120b",
+  "dataset_sha256": "25161626d4a5de4ca6e069247369c9b7ae04ac94f8984f6183e213955dc82bba",
+  "dataset_size": 3,
+  "summary": {
+    "intent_accuracy": 1.0,
+    "precision": 0.34444444444444444,
+    "recall": 1.0,
+    "correctness": 1.0,
+    "faithfulness": 1.0,
+    "relevance": 1.0,
+    "latency_seconds": 6.397596458666764,
+    "mrr": 0.6111111111111112
+  },
+  "results": [
+    {
+      "id": "rag-001",
+      "question": "Can I report loud music from my neighbor?",
+      "intent": "rag",
+      "answer": "Yes—you can file a complaint if your neighbor’s loud music is bothering you.\n\n**How to report it**\n\n| Step\n\n### Retrieved sources\n- [1] [Noise from Bar, Club, or Restaurant](https://portal.311.nyc.gov/article/?kanumber=KA-01085)\n- [2] [Noise Complaints](https://portal.311.nyc.gov/article/?kanumber=KA-02125)\n- [3] [Noise from Neighbor](https://portal.311.nyc.gov/article/?kanumber=KA-01017)\n- [4] [Noise from Dog or Other Animal](https://portal.311.nyc.gov/article/?kanumber=KA-01087)\n- [5] [Noise from Store or Business](https://portal.311.nyc.gov/article/?kanumber=KA-01090)",
+      "retrieved_documents": [
+        {
+          "title": "Noise from Bar, Club, or Restaurant",
+          "url": "https://portal.311.nyc.gov/article/?kanumber=KA-01085",
+          "text": "Need something else?\n\nNoise from Store or Business\n\nto report noise from a store or business\n\nNoise Complaints\n\nto report other types of noise\n\nNoise Code\n\nYou can report noise coming from a bar, club, or restaurant.\n\nOfficers from the New York Police Department (NYPD) will respond within 8 hours when they are not handling emergencies. They will be able to take action if the noise is still happening when they arrive.\n\nFor loud music complaints, if you include your name and address in your report, you also will receive a City survey from the Department of Environmental Protection (DEP). When you return the survey reporting a chronic issue, depending upon your request, City officials will either schedule an appointment to take noise level readings in your home or conduct an inspection from the public street. The establishment you report will be fined when appropriate.\n\nFile a Complaint\n\nReport:\n\nBanging or pounding noise.\n\nLoud music or party.\n\nLoud talking.\n\nLoud television.\n\nRecurring Loud Music\n\nIf you file another loud music complaint within six months of previously submitting a survey that resulted in a DEP inspection, DEP will automatically enter another request for an inspection on your behalf in the DEP complaint system.\n\nLegal Noise Limits\n\nBetween 10 PM and 7 AM, music from bars and restaurants may not exceed 42 decibels when measured from inside nearby residences AND may not exceed 7 decibels over the surrounding area sound level when measured on a public street 15 or more feet away from source.\n\nMediation",
+          "score": 0.8592168
+        },
+        {
+          "title": "Noise Complaints",
+          "url": "https://portal.311.nyc.gov/article/?kanumber=KA-02125",
+          "text": "You can report a violation of the\n\nNoise Code\n\n. The complaint process depends on location and type of noise.\n\nIf you’ve been experiencing chronic noise,\n\nmediation\n\nmay also be an option. It can help you speak directly with your neighbor, landlord, or a business to resolve an ongoing issue.\n\nMost Popular Complaints\n\nLoud music from a neighbor\n\nLoud music from a sidewalk or street\n\nBanging or pounding by a neighbor\n\nComplaints by Category\n\nChoose a category to explore different complaint types:\n\nResidential\n\nCommercial\n\nStreets and Sidewalks\n\nVehicles\n\nAircraft and Boats\n\nConstruction\n\nOther Spaces\n\nResidential\n\nAir conditioner or ventilation equipment\n\nAlarm\n\nBanging, pounding, and moving furniture\n\nBoiler\n\nConstruction\n\nDog or other domestic animal\n\nLeaf blower or lawn care equipment\n\nMusic or party\n\nTalking or television\n\nCommercial\n\nAir conditioner or ventilation equipment\n\nAlarm\n\nBar, club, or restaurant\n\nBoiler\n\nBusiness equipment\n\nConstruction\n\nDog or other domestic animal\n\nGenerator\n\nStore\n\nOther\n\nStreets and Sidewalks\n\nMusic or talking\n\nConstruction\n\nFilm or TV production\n\nFireworks\n\nGenerator\n\nManhole\n\nMetal plate on a:\n\nStreet\n\nHighway\n\nUtility access cover on a:\n\nStreet\n\nSidewalk\n\nVehicles\n\nCar alarm\n\nGarbage truck\n\nIce cream truck\n\nIntercity or interstate bus\n\nDelivery truck or van in the Off-Hours Deliveries Program\n\nOther\n\nAircraft and Boats\n\nAirplane\n\nHelicopter\n\nBoat\n\nConstruction\n\nGowanus canal\n\nSecond avenue subway\n\nOther\n\nOther Spaces\n\nHouse of worship\n\nPark, pool, or beach\n\nClear lookup field\n\nLaunch lookup modal\n\nClear lookup field\n\nLaunch lookup modal\n\nClear lookup field\n\nLaunch lookup modal\n\nLeave this field blank\n\n×\n\nDisclaimer:",
+          "score": 0.8546074
+        },
+        {
+          "title": "Noise from Neighbor",
+          "url": "https://portal.311.nyc.gov/article/?kanumber=KA-01017",
+          "text": "Call 911\n\nCall\n\n911\n\nto report fighting, screaming, gunshots, explosions, noise from a large party or crowd that is causing danger, or suspicious breaking of glass or wood.\n\nNeed something else?\n\nMediation\n\nfor confidential, free, professional help from a trained mediator for noise issues\n\nNoise Complaints\n\nto report other types of noise\n\nNoise Code\n\nFireworks Complaint\n\nYou can make a complaint about noise from your neighbor including loud music, party, or television, talking, and moving or dragging of furniture. You can also report noise from a rooftop.\n\nReport a noisy neighbor.\n\nWhat Happens Next\n\nOfficers from the New York Police Department (NYPD) will respond within 8 hours when they are not handling emergencies. They will be able to take action if the noise is still happening when they arrive.\n\nOther Ways to Get Help\n\nMany buildings have rules about noise. Contact your tenant association, building owner, or super if a neighbor in your building is often noisy.\n\nDEP NYC Noise App\n\nNYC Noise is New York City’s Department of Environmental Protection (DEP) free iPhone and Android mobile app. The app will collect noise data for DEP to better understand noise levels, sources, and patterns.\n\nThe app does not submit noise complaint services requests.\n\nNYC Noise is for data collection only. It provides DEP with:\n\nNoise decibel level\n\nDate, time, and source of noise\n\nDefines noise by types:\n\nAlarm\n\nCar and bus traffic\n\nConstruction\n\nDog/animal\n\nHVAC/fan\n\nLoud music\n\nSiren\n\nVehicle horn",
+          "score": 0.84585315
+        },
+        {
+          "title": "Noise from Dog or Other Animal",
+          "url": "https://portal.311.nyc.gov/article/?kanumber=KA-01087",
+          "text": "Call 911\n\nCall\n\n911\n\nto report animal abuse in progress.\n\nNeed something else?\n\nIllegal Animal\n\nAnimal Abuse\n\nto report chronic or ongoing animal abuse, neglect, or mistreatment for non-emergency response\n\nMediation\n\nfor confidential, free, professional help from a trained mediator for noise issues\n\nNoise from Park\n\nto report noise from a barking dog in a NYC park\n\nYou can report noise from a barking dog or other domestic animal. The Department of Environmental Protection (DEP) can only respond to complaints of animal noise in an attempt to enforce the NYC Noise Code.\n\nDEP may take enforcement action if the noise can easily be heard from a residential address:\n\nFor 10 minutes straight between the times 7:00 AM and 10:00 PM or\n\nFor 5 minutes straight between the times 10:00 PM and 7:00 AM\n\nWhat You Need\n\nFor DEP to respond to your noise complaint, you must provide the address where the animal is barking and your mailing address. Your information will not be shared with the animal's owner.\n\nReport noise from a barking dog.\n\nReport noise from a domestic animal other than a dog.\n\nWhat Happens Next\n\nIf you are complaining about barking noise, DEP will send a letter about the noise to the dog's owner within 10 days of getting your complaint. The letter will include information explaining how to curb the dog's noise. If a letter is sent to the dog's owner, DEP will also send you a letter with instructions about how to follow up if the animal continues to be noisy.",
+          "score": 0.84494925
+        },
+        {
+          "title": "Noise from Store or Business",
+          "url": "https://portal.311.nyc.gov/article/?kanumber=KA-01090",
+          "text": "Need something else?\n\nNoise from Alarm\n\nto report an alarm that goes off often or for too long\n\nNoise from Bar, Club, or Restaurant\n\nto report noise coming from a bar, club, or restaurant\n\nNoise from Business Equipment\n\nto report noise coming from equipment\n\nNoise Complaints\n\nto report other types of noise\n\nMediation\n\nfor help speaking directly to a store or business about noise\n\nYou can report noise, other than an alarm or equipment, from a store or commercial location.\n\nReport:\n\nBanging or pounding noise.\n\nLoud music or party.\n\nLoud talking.\n\nLoud television.\n\nNoise from a rooftop.\n\nWhat Happens Next\n\nOfficers from the New York Police Department (NYPD) will respond within 8 hours when they are not handling emergencies. They will be able to take action if the noise is still happening when they arrive.\n\nDEP NYC Noise App\n\nNYC Noise is New York City’s Department of Environmental Protection (DEP) free iPhone and Android mobile app. The app will collect noise data for DEP to better understand noise levels, sources, and patterns.\n\nThe app does not submit noise complaint services requests.\n\nNYC Noise is for data collection only. It provides DEP with:\n\nNoise decibel level\n\nDate, time, and source of noise\n\nDefines noise by types:\n\nAlarm\n\nCar and bus traffic\n\nConstruction\n\nDog/animal\n\nHVAC/fan\n\nLoud music\n\nSiren\n\nVehicle horn\n\nSubmitted data appears in map and table formats. Data will help DEP identify noise hotspots and guide their targeted enforcement efforts.\n\nLearn more about DEP's NYC Noise App.",
+          "score": 0.8410596
+        }
+      ],
+      "scores": {
+        "precision": 0.2,
+        "recall": 1.0,
+        "reciprocal_rank": 0.3333333333333333,
+        "intent_accuracy": 1.0,
+        "latency_seconds": 7.30981329199858,
+        "correctness": 1.0,
+        "faithfulness": 1.0,
+        "relevance": 1.0
+      },
+      "explanation": "The candidate correctly states that you can report loud music from a neighbor, matching the reference. This claim is directly supported by the retrieved NYC311 pages about noise complaints from neighbors. The answer directly addresses the question without irrelevant information."
+    },
+    {
+      "id": "rag-002",
+      "question": "What information should I provide when reporting a car blocking my driveway?",
+      "intent": "rag",
+      "answer": "When you see a vehicle that’s partially or completely blocking your private driveway, you should:\n\n1. **Call 911** – This is the quickest way to get police attention for a vehicle that’s trespassing in your driveway.  \n2. **Give the police the vehicle’s details** – Provide the following information when you report the incident:  \n   * **Color**  \n   * **Make**  \n   * **Model**  \n   * **License‑plate number**  \n\nThese details help the police identify the vehicle and take appropriate action, such as issuing a ticket or arranging towing. If you prefer to have the vehicle removed yourself, you can also call a private towing company or ask the local precinct to contact “rotation tow”; the vehicle owner will be responsible for any towing fees.  \n\nSource: “Blocked Driveway” instructions【2】.\n\n### Retrieved sources\n- [1] [Blocked Sidewalk or Street](https://portal.311.nyc.gov/article/?kanumber=KA-01980)\n- [2] [Blocked Driveway](https://portal.311.nyc.gov/article/?kanumber=KA-01062)\n- [3] [Illegal Parking](https://portal.311.nyc.gov/article/?kanumber=KA-01986)",
+      "retrieved_documents": [
+        {
+          "title": "Blocked Sidewalk or Street",
+          "url": "https://portal.311.nyc.gov/article/?kanumber=KA-01980",
+          "text": "You can report a blocked sidewalk or street (including bike lanes) caused by:\n\nAdvertising Sign\n\nSandwich and A-frame signs must not:\n\nExtend more than 3 feet into the sidewalk from the building\n\nBe higher than 5 feet\n\nYou can report a business that repeatedly places an advertising sign on the sidewalk that violates these rules.\n\nYou must provide the address and the days and times this problem occurs.\n\nReport an advertising sign blocking the sidewalk or street.\n\nATM\n\nYou can report an ATM located on a sidewalk.\n\nAn ATM may be placed inside a store or private property. The ATM may not be located on or extending into the sidewalk.\n\nReport an ATM blocking the sidewalk.\n\nWhat Happens Next\n\nThe Department of Transportation (DOT) will inspect the location. If the ATM machine is blocking the sidewalk, DOT will issue a summons to the property owner.\n\nThe fine for not removing an illegal ATM is $2,500.\n\nProperty owners may also be charged an additional $5,000 fine for every five days that the violation continues.\n\nConstruction\n\nConstruction sites must allow enough space for pedestrians and vehicles to pass.\n\nSidewalk construction sites\n\nmust allow a minimum of 5 feet for a pedestrian walkway on the sidewalk or in a protected pathway on the street.\n\nStreet construction sites\n\nmust allow a minimum of 11 feet for vehicular traffic.\n\nConstruction sites must also have the proper permits to do work on a sidewalk or street.\n\nYou can report:\n\nA street or sidewalk blocked by construction equipment, barriers, or activity.\n\nItems left behind after construction was completed.\n\nConstruction vehicles blocking street traffic at a construction site.",
+          "score": 0.8685862
+        },
+        {
+          "title": "Blocked Driveway",
+          "url": "https://portal.311.nyc.gov/article/?kanumber=KA-01062",
+          "text": "Call 911\n\nCall\n\n911\n\nto\n\nreport a vehicle illegally parked in the actual driveway of private property. This is considered trespassing.\n\nNeed something else?\n\nAbandoned Vehicle\n\nIllegal Parking\n\nTowed Vehicle\n\nYou can report a vehicle that is partially or completely blocking your driveway.\n\nInclude in your report the vehicle's:\n\nColor\n\nMake\n\nModel\n\nLicense plate number\n\nReport a vehicle that is partially or completely blocking your driveway.\n\nWhat Happens Next\n\nThe police may ticket the vehicle. If the vehicle has a ticket and you want it moved, you can call a private towing company or ask the local police precinct to contact \"rotation tow.\" The owner of the vehicle will have to pay any towing fees.\n\nFind a precinct or police service area (PSA) by address or zip code.\n\nFind a precinct by name.\n\nFind a PSA by name.\n\nClear lookup field\n\nLaunch lookup modal\n\nClear lookup field\n\nLaunch lookup modal\n\nClear lookup field\n\nLaunch lookup modal\n\nLeave this field blank\n\n×\n\nDisclaimer:\n\nThe City intends to use the data collected from this survey to generally add and improve City services. Survey participation is voluntary. Participants in this survey will not receive further communication from the City with regards to this survey.",
+          "score": 0.86633265
+        },
+        {
+          "title": "Blocked Sidewalk or Street",
+          "url": "https://portal.311.nyc.gov/article/?kanumber=KA-01980",
+          "text": "You can report:\n\nA street or sidewalk blocked by construction equipment, barriers, or activity.\n\nItems left behind after construction was completed.\n\nConstruction vehicles blocking street traffic at a construction site.\n\nIf the construction vehicle is\n\nnot\n\nparked at a construction site, visit the\n\nIllegal Parking\n\npage instead to report the problem.\n\nConstruction dumpsters with construction debris blocking the street, sidewalk, crosswalk, or bus stop.\n\nSidewalk or street construction being done without permits\n\nReport an issue with construction happening on a:\n\nSidewalk\n\nStreet\n\nReport a construction dumpster blocking a:\n\nSidewalk, crosswalk, or bus stop\n\nStreet\n\nWhat Happens Next\n\nThe Department of Transportation will inspect the site to determine whether it is complying with construction permit regulations and will issue violations when appropriate.\n\nGrass or Weeds\n\nYou can report overgrown grass or weeds that are overflowing onto the sidewalk from the property next to it. The grass or weeds must be blocking the path of pedestrians and making the sidewalk very difficult to use.\n\nReport overgrown grass or weeds on a sidewalk.\n\nMerchandise\n\nBusinesses and commercial buildings must keep sidewalk areas free of objects that could impede pedestrian traffic.\n\nWith the exception of “zero sidewalk display” streets, stores are allowed to display merchandise on the sidewalk.\n\nThe display must not:\n\nExtend more than 3 feet into the sidewalk from the building\n\nBe higher than 5 feet\n\nWhat You Can Report\n\nYou can report sidewalks or streets that are blocked by:\n\nLarge sidewalk displays\n\nMerchandise\n\nBins",
+          "score": 0.86242574
+        },
+        {
+          "title": "Illegal Parking",
+          "url": "https://portal.311.nyc.gov/article/?kanumber=KA-01986",
+          "text": "At a charging station but not actively charging\n\nViolating any other posted parking regulation\n\nReport illegal parking.\n\nWhat Happens Next\n\nOfficers from your local police precinct will respond when they are not handling emergency situations.\n\nReport Illegally Parked City Vehicles or City Permit Misuse\n\nReport misuse of a City parking permit or placard or illegal parking by a marked City vehicle that is:\n\nBlocking a driveway.\n\nDouble parked.\n\nParked at a bus stop.\n\nParked in a “No Standing” area.\n\nParked in a “No Stopping\" area.\n\nParked in a bike lane.\n\nParked in a bus lane.\n\nParked in a crosswalk.\n\nParked in front of a fire hydrant.\n\nParked on the sidewalk.\n\nUsing a work hat, vest, work ID, or business card placed in a vehicle window.\n\nReport Illegally Parked Intercity Buses\n\nIntercity buses operate scheduled, low-cost transportation options into or out of New York City.\n\nYou can report an intercity or interstate bus that is:\n\nViolating a posted parking regulation\n\nDouble parked\n\nParked at a bus stop for over 15 minutes\n\nBlocking a crosswalk, hydrant, sidewalk, or parking space reserved for people with disabilities\n\nIllegally picking up or dropping off passengers at non-permitted locations\n\nThe following are\n\nnot\n\nconsidered intercity buses:\n\nSchool buses\n\nBuses providing public transportation (MTA)\n\nExempt private bus operators under contract with a local government to provide public transportation\n\nYou should include the following details in your report:\n\nBus company name\n\nColor of bus\n\nLicense plate number",
+          "score": 0.85739523
+        },
+        {
+          "title": "Illegal Parking",
+          "url": "https://portal.311.nyc.gov/article/?kanumber=KA-01986",
+          "text": "Need something else?\n\nAbandoned Vehicle\n\nBlocked Driveway\n\nBlocked Sidewalk or Street\n\nto report cones or other personal property blocking the street\n\nPaper License Plate Complaint\n\nto report the use or sale of unauthorized paper license plates\n\nObscured License Plate Complaint\n\nto report a vehicle with a partially or completely covered license plate\n\nNYCHA Fees, Charges, and Parking\n\nto report unauthorized vehicles in a NYCHA parking lot\n\nYou can report a non-emergency vehicle illegally parked on public property. You can also report the improper use of a parking permit.\n\nReport Illegally Parked Vehicles\n\nYou can report non-emergency vehicles and motorcycles that are:\n\nDouble parked\n\nParked over 7 days in the same spot\n\nBlocking a:\n\nFire hydrant\n\nCrosswalk\n\nBike lane\n\nSidewalk\n\nBus stop\n\nParking space for people with disabilities\n\nCommercial vehicles (including construction equipment) parked overnight on a residential street\n\nViolating any other posted parking regulation\n\nInclude in your report the vehicle's:\n\nColor\n\nMake\n\nModel\n\nLicense plate number\n\nIssue Not Listed on Complaint Form\n\nIf you don't see the specific issue listed on the complaint form, choose \"Posted Parking Sign Violation\" and describe the exact problem in your report. Do this to report vehicles that are parked:\n\nBlocking a bus stop\n\nIn the same spot for 7 days\n\nAgainst the flow of traffic\n\nAt a charging station but not actively charging\n\nViolating any other posted parking regulation\n\nReport illegal parking.\n\nWhat Happens Next\n\nOfficers from your local police precinct will respond when they are not handling emergency situations.",
+          "score": 0.8572172
+        }
+      ],
+      "scores": {
+        "precision": 0.3333333333333333,
+        "recall": 1.0,
+        "reciprocal_rank": 0.5,
+        "intent_accuracy": 1.0,
+        "latency_seconds": 1.3114372089985409,
+        "correctness": 1.0,
+        "faithfulness": 1.0,
+        "relevance": 1.0
+      },
+      "explanation": "The candidate lists color, make, model, and license plate number—the exact information requested—and adds accurate, supported details (e.g., calling 911) that do not contradict the reference. All statements are backed by the retrieved 'Blocked Driveway' source, and the response directly addresses the question."
+    },
+    {
+      "id": "rag-003",
+      "question": "Чи можна повідомити про автомобіль, припаркований біля пожежного гідранта?",
+      "intent": "rag",
+      "answer": "Так, ви можете повідомити про автомобіль, який припаркований біля пожежного гідранта.  \nПідтримуючі правила:\n\n- Паркування в межах 15 футів (приблизно 4,5 м) з обох боків гідранта заборонено.  \n- Ви можете повідомити про незаконне паркування, включаючи блокування гідранта.  \n- У вашому повідомленні слід вказати колір, марку, модель і номерний знак транспортного засобу.  \n- Після надсилання повідомлення офіцери місцевої поліції, якщо вони не зайняті надзвичайними ситуаціями, реагуватимуть.  \n\nДжерело: [1] (розділ «Parking by a Fire Hydrant» та «Report Illegally Parked Vehicles»).\n\n### Retrieved sources\n- [1] [Illegal Parking](https://portal.311.nyc.gov/article/?kanumber=KA-01986)\n- [2] [Blocked Driveway](https://portal.311.nyc.gov/article/?kanumber=KA-01062)",
+      "retrieved_documents": [
+        {
+          "title": "Illegal Parking",
+          "url": "https://portal.311.nyc.gov/article/?kanumber=KA-01986",
+          "text": "More details are in the City's\n\nNYC Traffic Rules\n\nin Chapter 4, Section 4-08, subdivision (f), paragraph (1) of the Rules of the City of New York.\n\nParking by a Fire Hydrant\n\nIt is illegal to park within 15 feet of either side of a fire hydrant. The painted curbs at hydrant locations do not show where a vehicle can park.\n\nParking by a Standpipe\n\nA standpipe is the two-headed pipe in front of every mid-rise and high-rise building in New York City. It is often red, but could be another color. Standpipes are not considered hydrants. You can park in front of a standpipe.\n\nParking in the Same Spot for Over Seven Days\n\nUnless a posted sign says otherwise, you may not leave a vehicle parked in the same spot for more than seven days in a row. This rule includes spots in all types of neighborhoods, including residential areas.\n\nCommercial Vehicle Street Storage\n\nUnless posted signs say otherwise, commercial vehicles may not be parked on any street for more than 3 hours.\n\nCommercial Vehicle Overnight Parking\n\nCommercial vehicles may not park on a residential street between 9 PM and 5 AM.\n\nDefinition of a Commercial Vehicle or Truck\n\nThe City's definition of commercial vehicles and trucks determines how you can park and operate your vehicle on City roadways. Yellow taxis and vehicles with TLC plates are not considered commercial vehicles.\n\nNew York City Traffic Rules define trucks and commercial vehicles as:\n\nTruck",
+          "score": 0.794348
+        },
+        {
+          "title": "Illegal Parking",
+          "url": "https://portal.311.nyc.gov/article/?kanumber=KA-01986",
+          "text": "Need something else?\n\nAbandoned Vehicle\n\nBlocked Driveway\n\nBlocked Sidewalk or Street\n\nto report cones or other personal property blocking the street\n\nPaper License Plate Complaint\n\nto report the use or sale of unauthorized paper license plates\n\nObscured License Plate Complaint\n\nto report a vehicle with a partially or completely covered license plate\n\nNYCHA Fees, Charges, and Parking\n\nto report unauthorized vehicles in a NYCHA parking lot\n\nYou can report a non-emergency vehicle illegally parked on public property. You can also report the improper use of a parking permit.\n\nReport Illegally Parked Vehicles\n\nYou can report non-emergency vehicles and motorcycles that are:\n\nDouble parked\n\nParked over 7 days in the same spot\n\nBlocking a:\n\nFire hydrant\n\nCrosswalk\n\nBike lane\n\nSidewalk\n\nBus stop\n\nParking space for people with disabilities\n\nCommercial vehicles (including construction equipment) parked overnight on a residential street\n\nViolating any other posted parking regulation\n\nInclude in your report the vehicle's:\n\nColor\n\nMake\n\nModel\n\nLicense plate number\n\nIssue Not Listed on Complaint Form\n\nIf you don't see the specific issue listed on the complaint form, choose \"Posted Parking Sign Violation\" and describe the exact problem in your report. Do this to report vehicles that are parked:\n\nBlocking a bus stop\n\nIn the same spot for 7 days\n\nAgainst the flow of traffic\n\nAt a charging station but not actively charging\n\nViolating any other posted parking regulation\n\nReport illegal parking.\n\nWhat Happens Next\n\nOfficers from your local police precinct will respond when they are not handling emergency situations.",
+          "score": 0.7795869
+        },
+        {
+          "title": "Blocked Driveway",
+          "url": "https://portal.311.nyc.gov/article/?kanumber=KA-01062",
+          "text": "Call 911\n\nCall\n\n911\n\nto\n\nreport a vehicle illegally parked in the actual driveway of private property. This is considered trespassing.\n\nNeed something else?\n\nAbandoned Vehicle\n\nIllegal Parking\n\nTowed Vehicle\n\nYou can report a vehicle that is partially or completely blocking your driveway.\n\nInclude in your report the vehicle's:\n\nColor\n\nMake\n\nModel\n\nLicense plate number\n\nReport a vehicle that is partially or completely blocking your driveway.\n\nWhat Happens Next\n\nThe police may ticket the vehicle. If the vehicle has a ticket and you want it moved, you can call a private towing company or ask the local police precinct to contact \"rotation tow.\" The owner of the vehicle will have to pay any towing fees.\n\nFind a precinct or police service area (PSA) by address or zip code.\n\nFind a precinct by name.\n\nFind a PSA by name.\n\nClear lookup field\n\nLaunch lookup modal\n\nClear lookup field\n\nLaunch lookup modal\n\nClear lookup field\n\nLaunch lookup modal\n\nLeave this field blank\n\n×\n\nDisclaimer:\n\nThe City intends to use the data collected from this survey to generally add and improve City services. Survey participation is voluntary. Participants in this survey will not receive further communication from the City with regards to this survey.",
+          "score": 0.7780879
+        },
+        {
+          "title": "Illegal Parking",
+          "url": "https://portal.311.nyc.gov/article/?kanumber=KA-01986",
+          "text": "To learn more about booted vehicles, including how to make a report, go to the\n\nBooted Vehicle\n\npage.\n\nParking Rules\n\nParking and traffic rules are listed in \"The New York City Traffic Rules and Regulations,\" which is Chapter 4 of Title 34 of the \"Rules of the City of New York.\"\n\nDetailed information about all parking regulations is available online.\n\nLearn about New York City parking regulations.\n\nThe following is a\n\npartial\n\nlist of parking rules and regulations:\n\nAlternate Side Parking (ASP)\n\nASP regulations allow for street cleaning. ASP rules are posted on signs with a \"P\" crossed by a broom and indicate the days and times parking isn’t allowed.\n\nWhen ASP is in effect, you can’t park on the side of the street that is being cleaned. The rules apply for the entire time posted on the sign, even if a street sweeper has passed. Learn more on the\n\nAlternate Side Parking and Street Cleaning (ASP)\n\npage.\n\nDouble Parking\n\nIt is illegal to double park passenger vehicles at all times, including when street cleaning is occurring, regardless of location, purpose or duration.\n\nAn occupied illegally parked vehicle causes the same safety hazard and congestion as an unoccupied vehicle. Commercial vehicles may double park to make quick pick-ups, deliveries, or service calls during posted hours only.\n\nMore details are in the City's\n\nNYC Traffic Rules\n\nin Chapter 4, Section 4-08, subdivision (f), paragraph (1) of the Rules of the City of New York.\n\nParking by a Fire Hydrant",
+          "score": 0.777897
+        },
+        {
+          "title": "Illegal Parking",
+          "url": "https://portal.311.nyc.gov/article/?kanumber=KA-01986",
+          "text": "At a charging station but not actively charging\n\nViolating any other posted parking regulation\n\nReport illegal parking.\n\nWhat Happens Next\n\nOfficers from your local police precinct will respond when they are not handling emergency situations.\n\nReport Illegally Parked City Vehicles or City Permit Misuse\n\nReport misuse of a City parking permit or placard or illegal parking by a marked City vehicle that is:\n\nBlocking a driveway.\n\nDouble parked.\n\nParked at a bus stop.\n\nParked in a “No Standing” area.\n\nParked in a “No Stopping\" area.\n\nParked in a bike lane.\n\nParked in a bus lane.\n\nParked in a crosswalk.\n\nParked in front of a fire hydrant.\n\nParked on the sidewalk.\n\nUsing a work hat, vest, work ID, or business card placed in a vehicle window.\n\nReport Illegally Parked Intercity Buses\n\nIntercity buses operate scheduled, low-cost transportation options into or out of New York City.\n\nYou can report an intercity or interstate bus that is:\n\nViolating a posted parking regulation\n\nDouble parked\n\nParked at a bus stop for over 15 minutes\n\nBlocking a crosswalk, hydrant, sidewalk, or parking space reserved for people with disabilities\n\nIllegally picking up or dropping off passengers at non-permitted locations\n\nThe following are\n\nnot\n\nconsidered intercity buses:\n\nSchool buses\n\nBuses providing public transportation (MTA)\n\nExempt private bus operators under contract with a local government to provide public transportation\n\nYou should include the following details in your report:\n\nBus company name\n\nColor of bus\n\nLicense plate number",
+          "score": 0.7768471
+        }
+      ],
+      "scores": {
+        "precision": 0.5,
+        "recall": 1.0,
+        "reciprocal_rank": 1.0,
+        "intent_accuracy": 1.0,
+        "latency_seconds": 10.57153887500317,
+        "correctness": 1.0,
+        "faithfulness": 1.0,
+        "relevance": 1.0
+      },
+      "explanation": "The candidate correctly states that one can report a vehicle parked by a fire hydrant, matching the reference answer. All details provided (15‑foot rule, required vehicle info, response process) are supported by the retrieved NYC311 sources. The answer directly addresses the question."
+    }
+  ]
+}
