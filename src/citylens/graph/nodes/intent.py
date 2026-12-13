@@ -9,16 +9,12 @@ from citylens.llm.factory import LLMFactory
 from citylens.state.chat import ChatState, Intent
 
 SYSTEM_PROMPT = """
-Classify the latest user request using the conversation history.
+If the assistant previously asked for clarification of an SQL
+analytics request and the latest user message answers that
+question, classify it as sql.
 
-Available intents:
-- general: greetings, general conversation, general knowledge.
-- sql: numerical statistics, counts, comparisons, and analysis
-  of NYC 311 service requests.
-- rag: questions about NYC public services, official procedures,
-  rules, and documentation.
-
-Classify the request. Do not answer it.
+If the user starts a new unrelated request, classify the new
+request normally.
 """.strip()
 
 
