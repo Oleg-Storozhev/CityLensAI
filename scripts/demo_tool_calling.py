@@ -13,7 +13,11 @@ async def main() -> None:
         await agent_graph.ainvoke(
             {
                 "messages": [
-                    HumanMessage(content=("Use a tool to calculate what percentage 8753 represents out of 348241."))
+                    HumanMessage(
+                        content=(
+                            "Find the most frequent complaint type in January 2025 and explain how residents can report this problem."
+                        )
+                    )
                 ]
             },
             config={"recursion_limit": 10},
