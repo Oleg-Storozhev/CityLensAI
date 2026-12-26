@@ -24,10 +24,7 @@ builder.add_node("rag_retrieve", RAGWorkflow.retrieve)
 builder.add_node("rag_answer", RAGWorkflow.generate_answer)
 
 # Combined workflow
-builder.add_node(
-    "sql_rag_prepare",
-    RAGWorkflow.prepare_combined,
-)
+builder.add_node("sql_rag_prepare", RAGWorkflow.prepare_combined)
 
 builder.add_edge(START, "intent_classifier")
 
