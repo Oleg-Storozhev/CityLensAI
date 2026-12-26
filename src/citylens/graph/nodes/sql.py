@@ -83,10 +83,7 @@ class SQLWorkflow:
     @staticmethod
     @lru_cache(maxsize=1)
     def get_llm() -> BaseChatModel:
-        return LLMFactory.create(
-            get_settings(),
-            disable_streaming=True,
-        )
+        return LLMFactory.create(get_settings(), disable_streaming=True)
 
     @staticmethod
     async def extract(state: ChatState) -> dict[str, object]:
