@@ -1,34 +1,28 @@
-from langchain_core.messages import AIMessage, HumanMessage
+import asyncio
+from typing import cast
 
-from citylens.core.config import get_settings
-from citylens.llm.factory import LLMFactory
-from citylens.tools.analytics import calculate_percentage
+from langchain_core.messages import HumanMessage
+from langgraph.graph import MessagesState
+
+from citylens.graph.agent_graph import agent_graph
 
 
-def main() -> None:
-    llm = LLMFactory.create(get_settings())
+async def main() -> None:
+    state = cast(
+        MessagesState,
+        await agent_graph.ainvoke(
+            {
+                "messages": [
+                    HumanMessage(content=("Use a tool to calculate what percentage 8753 represents out of 348241."))
+                ]
+            },
+            config={"recursion_limit": 10},
+        ),
+    )
 
-    llm_with_tools = llm.bind_tools([calculate_percentage])
-
-    message = HumanMessage(content=("Use the percentage calculation tool. What percentage is 8753 out of 348241?"))
-
-    response = llm_with_tools.invoke([message])
-
-    if not isinstance(response, AIMessage):
-        raise TypeError("Expected AIMessage")
-
-    print("Content:", response.content)
-    print("Tool calls:", response.tool_calls)
-
-    for tool_call in response.tool_calls:
-        result = calculate_percentage.invoke(tool_call)
-
-        print("Tool result:", result)
-
-        final_response = llm_with_tools.invoke([message, response, result])
-
-        print("Final response:", final_response.content)
+    for message in state["messages"]:
+        message.pretty_print()
 
 
 if __name__ == "__main__":
-    main()
+    asyncio.run(main())
