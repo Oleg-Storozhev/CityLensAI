@@ -19,6 +19,9 @@ def stream_response(message: str, thread_id: str) -> Iterator[str]:
         timeout=120.0,
         headers=HEADERS,
     ) as response:
+        if response.is_error:
+            response.read()
+            print(response.text)
         response.raise_for_status()
         yield from response.iter_text()
 
@@ -59,6 +62,7 @@ if prompt := st.chat_input("Ask me about New York City..."):
 
         except httpx.HTTPError:
             st.error("Failed to receive a response from the backend.")
+            # st.error(f"{type(exc).__name__}: {exc}, {API_KEY}")
             st.stop()
 
     st.session_state.messages.append({"role": "user", "content": prompt})
